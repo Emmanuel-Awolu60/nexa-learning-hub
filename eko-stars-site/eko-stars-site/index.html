@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Viewport tag: REQUIRED for mobile-first. Without it phones pretend to be wide. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eko Stars FC | Youth football academy in Lagos</title>
+  <meta name="description" content="Youth football academy in Lagos for ages 10 to 17. Train with us three evenings a week." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;800&display=swap" rel="stylesheet" />
+  <!-- ONE stylesheet shared by ALL pages. Change it once, every page updates. -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- HEADER: copied onto every page. aria-current="page" marks the active link. -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Eko<span>Stars</span> FC</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="fixtures.html" >Fixtures</a></li>
+          <li><a href="join.html" >Join</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 1: HERO
+         PHONE: text, buttons, then the stat strip, all stacked.
+         DESKTOP: same order, just bigger text and more space. -->
+    <section class="hero">
+      <div class="container">
+        <h1>Where Lagos kids become footballers.</h1>
+        <p class="lead">Coached training three evenings a week for players aged 10 to 17. All levels welcome. No trials, just effort.</p>
+        <div class="button-row">
+          <a href="join.html" class="btn btn-lime">Join the academy</a>
+          <a href="fixtures.html" class="btn btn-ghost">See fixtures</a>
+        </div>
+        <!-- Three equal boxes in a row. Flexbox keeps them side by side even on a phone. -->
+        <div class="stats">
+          <div class="stat"><strong>120</strong><span>players</span></div>
+          <div class="stat"><strong>8</strong><span>coaches</span></div>
+          <div class="stat"><strong>3</strong><span>age teams</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: TEAMS (cards)
+         Same 3 cards. PHONE: stacked. DESKTOP: 3 columns (see the media query in the CSS). -->
+    <section class="section">
+      <div class="container">
+        <h2>Pick your team</h2>
+        <div class="card-grid">
+          <article class="card">
+            <span class="age">U13</span>
+            <h3>Rising Stars</h3>
+            <p>Ages 10 to 13. Ball control, passing and having fun. Tuesdays 4pm.</p>
+          </article>
+          <article class="card">
+            <span class="age">U15</span>
+            <h3>Eko Juniors</h3>
+            <p>Ages 13 to 15. Positions, teamwork and match tactics. Wednesdays 4pm.</p>
+          </article>
+          <article class="card">
+            <span class="age">U17</span>
+            <h3>Eko Elite</h3>
+            <p>Ages 15 to 17. Fitness, set pieces and league games. Thursdays 5pm.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: NEXT MATCH BANNER
+         PHONE: centred text, stacked. DESKTOP: text left, button right (flexbox row). -->
+    <section class="section tinted">
+      <div class="container">
+        <div class="match">
+          <div>
+            <p>NEXT MATCH &middot; Saturday, 10:00am</p>
+            <p class="vs">Eko Elite vs Yaba Lions</p>
+            <p>Teslim Balogun Stadium Pitch B</p>
+          </div>
+          <a href="fixtures.html" class="btn btn-ghost" style="color:#0b1f3a;border-color:#0b1f3a">All fixtures</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>&copy; 2026 Eko Stars FC Academy. Training in Lagos, Nigeria.</p></div>
+  </footer>
+</body>
+</html>

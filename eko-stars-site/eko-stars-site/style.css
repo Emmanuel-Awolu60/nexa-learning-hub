@@ -1,0 +1,133 @@
+/* ==========================================================
+   EKO STARS FC: style.css  (MOBILE-FIRST)
+   THE BIG IDEA OF THIS PROJECT:
+   Project 1 was written for desktop first, then squeezed onto
+   phones with "max-width" fixes. Here we do the opposite.
+   Everything OUTSIDE a media query is the PHONE layout.
+   Then @media (min-width: ...) ADDS changes for bigger screens.
+   Rule for the learner: after every block you write, look at
+   BOTH sizes (F12, then Ctrl+Shift+M for phone view) before
+   moving on.
+   ========================================================== */
+
+/* 1. TOKENS: colours and fonts live here, used everywhere */
+:root {
+  --navy:  #0b1f3a;
+  --lime:  #b8f04a;
+  --sky:   #e8f1fb;
+  --white: #ffffff;
+  --ink:   #14213d;
+  --font:  "Rubik", system-ui, sans-serif;
+  --radius: 14px;
+}
+
+/* 2. RESET + BASE (same idea as Project 1) */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font); line-height: 1.6; color: var(--ink); background: var(--white); }
+h1, h2, h3 { line-height: 1.15; }
+h1 { font-size: 2.3rem; }          /* phone size */
+h2 { font-size: 1.7rem; margin-bottom: 1rem; }
+h3 { font-size: 1.2rem; margin-bottom: .4rem; }
+a { color: inherit; }
+img, svg { max-width: 100%; }
+
+/* 3. LAYOUT HELPERS */
+.container { width: min(1050px, 100% - 2rem); margin-inline: auto; }
+.section { padding-block: 3rem; }   /* phone: smaller gaps */
+.tinted { background: var(--sky); }
+
+/* 4. BUTTONS */
+.btn {
+  display: inline-block; padding: .8rem 1.5rem; border-radius: 999px;
+  font-weight: 600; text-decoration: none; border: 2px solid var(--lime);
+}
+.btn-lime  { background: var(--lime); color: var(--navy); }
+.btn-ghost { color: var(--white); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--lime); outline-offset: 2px;
+}
+
+/* 5. HEADER
+   PHONE: logo on top, links underneath (flex-direction: column).
+   DESKTOP (later): logo left, links right, in one row.
+   Notice we did NOT need a hamburger menu: only 3 short links. */
+.site-header { background: var(--navy); color: var(--white); position: sticky; top: 0; z-index: 10; }
+.header-inner { display: flex; flex-direction: column; align-items: center; gap: .5rem; padding-block: .8rem; }
+.logo { font-weight: 800; font-size: 1.3rem; text-decoration: none; }
+.logo span { color: var(--lime); }
+.nav-links { display: flex; gap: 1.25rem; list-style: none; }
+.nav-links a { text-decoration: none; padding-bottom: 2px; }
+.nav-links a:hover,
+.nav-links a[aria-current="page"] { border-bottom: 2px solid var(--lime); }  /* marks the page you are on */
+
+/* 6. HERO
+   PHONE: everything stacked, one column. */
+.hero { background: var(--navy); color: var(--white); padding-block: 3.5rem; }
+.hero .lead { margin: 1rem 0 1.75rem; color: #c9d6ea; }
+.button-row { display: flex; flex-wrap: wrap; gap: .8rem; }
+
+/* Stat strip: three numbers side by side. flex: 1 makes them share the width equally. */
+.stats { display: flex; gap: .75rem; margin-top: 2.5rem; }
+.stat { flex: 1; background: rgba(255,255,255,.08); border-radius: var(--radius); padding: .9rem .5rem; text-align: center; }
+.stat strong { display: block; font-size: 1.6rem; color: var(--lime); }
+.stat span { font-size: .85rem; color: #c9d6ea; }
+
+/* 7. CARDS
+   PHONE: one column. We write "grid" with NO columns at all,
+   so each card simply stacks. */
+.card-grid { display: grid; gap: 1.25rem; }
+.card { background: var(--white); border-radius: var(--radius); padding: 1.5rem; border-top: 8px solid var(--lime); box-shadow: 0 6px 18px rgba(11,31,58,.1); }
+.age { display: inline-block; background: var(--navy); color: var(--lime); font-weight: 700; padding: .1rem .7rem; border-radius: 999px; margin-bottom: .6rem; }
+
+/* 8. NEXT MATCH BANNER */
+.match { background: var(--lime); color: var(--navy); border-radius: var(--radius); padding: 1.5rem; text-align: center; }
+.match .vs { font-size: 1.6rem; font-weight: 800; margin: .3rem 0; }
+
+/* 9. TABLES (fixtures.html)
+   A table is wider than a phone. The wrapper lets ONLY the table
+   scroll sideways, so the whole page never does. */
+.table-wrap { overflow-x: auto; margin-bottom: 2.5rem; }
+table { border-collapse: collapse; width: 100%; min-width: 480px; background: var(--white); }
+th, td { padding: .7rem .9rem; text-align: left; border-bottom: 1px solid #d5e1f0; }
+th { background: var(--navy); color: var(--white); }
+tbody tr:nth-child(even) { background: var(--sky); }  /* zebra stripes */
+.win  { color: #1b7a2f; font-weight: 700; }
+.loss { color: #b3261e; font-weight: 700; }
+
+/* 10. FORM (join.html)
+   PHONE: fields are full width. Big tap-friendly inputs (min 44px tall). */
+.form { display: grid; gap: 1.1rem; max-width: 620px; }
+label { font-weight: 600; display: block; margin-bottom: .3rem; }
+input[type="text"], input[type="number"], input[type="tel"], select {
+  width: 100%; padding: .8rem; font: inherit; border: 2px solid #b7c7de; border-radius: 10px;
+}
+.check { display: flex; gap: .6rem; align-items: flex-start; }
+.check input { margin-top: .4rem; }
+.check label { font-weight: 400; margin: 0; }
+.form button { font: inherit; cursor: pointer; justify-self: start; }
+
+/* 11. FOOTER */
+.site-footer { background: var(--ink); color: #c9d6ea; text-align: center; padding-block: 1.5rem; font-size: .95rem; }
+
+/* ==========================================================
+   12. DESKTOP ADDITIONS (min-width = "this wide OR WIDER")
+   Notice how short this part is. We only CHANGE what needs to
+   change, because the phone layout is already the base.
+   ========================================================== */
+@media (min-width: 700px) {
+  h1 { font-size: 3.6rem; }
+  h2 { font-size: 2.3rem; }
+  .section { padding-block: 5rem; }
+  .hero { padding-block: 6rem; }
+
+  .header-inner { flex-direction: row; justify-content: space-between; }  /* one row */
+  .hero .lead { max-width: 48ch; font-size: 1.15rem; }
+  .stats { max-width: 520px; }
+
+  .card-grid { grid-template-columns: repeat(3, 1fr); }   /* 3 columns */
+  .form { grid-template-columns: 1fr 1fr; }               /* 2 columns */
+  .form .full { grid-column: 1 / -1; }                    /* these span both */
+  .match { display: flex; justify-content: space-between; align-items: center; text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

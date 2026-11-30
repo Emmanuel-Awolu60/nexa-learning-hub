@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Viewport tag: REQUIRED for mobile-first. Without it phones pretend to be wide. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fixtures and table | Eko Stars FC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;800&display=swap" rel="stylesheet" />
+  <!-- ONE stylesheet shared by ALL pages. Change it once, every page updates. -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- HEADER: copied onto every page. aria-current="page" marks the active link. -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Eko<span>Stars</span> FC</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" >Home</a></li>
+          <li><a href="fixtures.html" aria-current="page">Fixtures</a></li>
+          <li><a href="join.html" >Join</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <h1>Fixtures &amp; table</h1>
+
+        <!-- NEW IN PROJECT 2: HTML TABLES
+             <table> > <thead>/<tbody> > <tr> (row) > <th> (heading cell) or <td> (data cell).
+             Use a table ONLY for real rows-and-columns data, never for layout.
+             The .table-wrap div makes it scroll sideways on a phone instead of breaking the page. -->
+        <h2 style="margin-top:2rem">Recent and upcoming matches</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Date</th><th>Opponent</th><th>Venue</th><th>Result</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Sat 15 Nov</td><td>Surulere Sharks</td><td>Home</td><td class="win">W 3-1</td></tr>
+              <tr><td>Sat 22 Nov</td><td>Ikeja Eagles</td><td>Away</td><td class="loss">L 0-2</td></tr>
+              <tr><td>Sat 29 Nov</td><td>Lekki Rangers</td><td>Home</td><td class="win">W 2-0</td></tr>
+              <tr><td>Sat 6 Dec</td><td>Yaba Lions</td><td>Home</td><td>Upcoming</td></tr>
+              <tr><td>Sat 13 Dec</td><td>Ajah United</td><td>Away</td><td>Upcoming</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>League table</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Pos</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Pts</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Eko Elite</td><td>8</td><td>6</td><td>1</td><td>1</td><td>19</td></tr>
+              <tr><td>2</td><td>Yaba Lions</td><td>8</td><td>5</td><td>2</td><td>1</td><td>17</td></tr>
+              <tr><td>3</td><td>Lekki Rangers</td><td>8</td><td>4</td><td>1</td><td>3</td><td>13</td></tr>
+              <tr><td>4</td><td>Surulere Sharks</td><td>8</td><td>2</td><td>2</td><td>4</td><td>8</td></tr>
+              <tr><td>5</td><td>Ikeja Eagles</td><td>8</td><td>1</td><td>0</td><td>7</td><td>3</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>&copy; 2026 Eko Stars FC Academy. Training in Lagos, Nigeria.</p></div>
+  </footer>
+</body>
+</html>

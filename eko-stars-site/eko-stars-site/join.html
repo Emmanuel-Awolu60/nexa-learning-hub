@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Viewport tag: REQUIRED for mobile-first. Without it phones pretend to be wide. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Join the academy | Eko Stars FC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;800&display=swap" rel="stylesheet" />
+  <!-- ONE stylesheet shared by ALL pages. Change it once, every page updates. -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- HEADER: copied onto every page. aria-current="page" marks the active link. -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Eko<span>Stars</span> FC</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" >Home</a></li>
+          <li><a href="fixtures.html" >Fixtures</a></li>
+          <li><a href="join.html" aria-current="page">Join</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <h1>Join the academy</h1>
+        <p style="margin:1rem 0 2rem">Fill this in and a coach will call your parent or guardian.</p>
+
+        <!-- NEW IN PROJECT 2: FORMS
+             Every input needs a <label>. The label's "for" must match the input's "id".
+             Tapping the label then focuses the input, which matters a lot on phones.
+             type="number", type="tel" show the right keyboard on a phone.
+             "required" makes the browser check the field for us.
+             Nothing is stored yet: sending data to a server needs PHP or JavaScript later. -->
+        <form class="form" action="join.html" method="get">
+          <div>
+            <label for="name">Player's full name</label>
+            <input type="text" id="name" name="name" required />
+          </div>
+          <div>
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age" min="10" max="17" required />
+          </div>
+          <div>
+            <label for="team">Team</label>
+            <select id="team" name="team">
+              <option value="u13">U13 Rising Stars</option>
+              <option value="u15">U15 Eko Juniors</option>
+              <option value="u17">U17 Eko Elite</option>
+            </select>
+          </div>
+          <div>
+            <label for="position">Favourite position</label>
+            <select id="position" name="position">
+              <option>Goalkeeper</option>
+              <option>Defender</option>
+              <option>Midfielder</option>
+              <option>Striker</option>
+            </select>
+          </div>
+          <!-- class="full": on desktop this field spans both columns (see CSS) -->
+          <div class="full">
+            <label for="phone">Parent or guardian's phone</label>
+            <input type="tel" id="phone" name="phone" required />
+          </div>
+          <div class="full check">
+            <input type="checkbox" id="agree" name="agree" required />
+            <label for="agree">My parent or guardian knows I am applying.</label>
+          </div>
+          <button type="submit" class="btn btn-lime full" style="background:#0b1f3a;color:#b8f04a;border-color:#0b1f3a">Send application</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>&copy; 2026 Eko Stars FC Academy. Training in Lagos, Nigeria.</p></div>
+  </footer>
+</body>
+</html>
